@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xerxes — identity directions</title>
+<style>
+  :root {
+    --ink: #eef1ff;
+    --dim: #99a1c4;
+    --faint: #6b7396;
+    --indigo: #6b7cff;
+    --violet: #927bff;
+    --teal: #2dd4bf;
+    --gold: #e9b949;
+    --bg: #070a14;
+    --panel: #0e1324;
+    --panel2: #131a2e;
+    --line: #212a45;
+    --sans: "Mona Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 22px 56px; }
+  h1 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--faint); margin: 34px 0 12px; font-weight: 600; }
+  h3 { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
+  p { margin: 0 0 10px; color: var(--dim); }
+  .lede { color: var(--dim); max-width: 66ch; }
+  .mono { font-family: var(--mono); font-size: 12px; }
+  .tag {
+    display: inline-block; font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim);
+  }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+  }
+  .card.pick { background: linear-gradient(160deg, #131c38, var(--panel) 60%); border-color: #2b3a66; }
+  .hero { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+  .ladder { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+  .step { text-align: center; color: var(--faint); font-size: 10px; font-family: var(--mono); }
+  .step .slot { display: block; margin-bottom: 5px; }
+  .onlight {
+    background: #eef0f6; border-radius: 10px; padding: 10px; display: inline-flex; align-items: center; gap: 12px;
+    margin-top: 12px;
+  }
+  .squircle {
+    display: inline-grid; place-items: center;
+    background: linear-gradient(150deg, #161d33, #0a0f1e 62%);
+    border: 1px solid #26304d;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 6px 16px rgba(0,0,0,0.45);
+  }
+  ul { margin: 0 0 0 18px; padding: 0; color: var(--dim); }
+  li { margin-bottom: 5px; }
+  .swatches { display: flex; gap: 8px; margin: 10px 0 0; flex-wrap: wrap; }
+  .sw { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
+  .sw i { width: 15px; height: 15px; border-radius: 4px; display: block; border: 1px solid rgba(255,255,255,0.12); }
+
+  /* ── splash mock ───────────────────────────────────────────────── */
+  .window {
+    position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line);
+    background: var(--bg); aspect-ratio: 16 / 10; max-width: 720px;
+  }
+  .win-chrome {
+    position: absolute; inset: 0 0 auto 0; height: 34px; display: flex; align-items: center;
+    padding: 0 12px; gap: 7px; background: #0b101f; border-bottom: 1px solid #1a2138; z-index: 3;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #2a3350; }
+  .win-title { font-size: 11px; color: var(--faint); margin-left: 6px; font-family: var(--mono); }
+  .splash {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    background:
+      radial-gradient(90% 70% at 50% 42%, rgba(107,124,255,0.16), transparent 62%),
+      radial-gradient(60% 50% at 50% 58%, rgba(45,212,191,0.10), transparent 70%),
+      #070a14;
+  }
+  .splash::after {
+    /* the app's "Subtle grid" room effect, reused as the splash texture */
+    content: ""; position: absolute; inset: 0; opacity: 0.5;
+    background-image: linear-gradient(rgba(107,124,255,0.07) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(107,124,255,0.07) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(70% 65% at 50% 48%, #000 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(70% 65% at 50% 48%, #000 20%, transparent 78%);
+  }
+  .splash-stack { position: relative; z-index: 2; display: grid; justify-items: center; gap: 4px; margin-top: 16px; }
+  .splash-mark { animation: breathe 4.6s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: translateY(0) scale(1); opacity: 0.96 } 50% { transform: translateY(-2px) scale(1.012); opacity: 1 } }
+  .gate-light {
+    transform-origin: 128px 150px; animation: gateLight 4.6s ease-in-out infinite;
+  }
+  @keyframes gateLight { 0%,100% { opacity: 0.25 } 45% { opacity: 0.9 } }
+  .splash h4 { font-size: 15px; margin: 7px 0 0; font-weight: 600; letter-spacing: -0.005em; }
+  .splash .sub { font-size: 11.5px; color: var(--faint); }
+  .bar { width: 168px; height: 3px; border-radius: 999px; background: #1b2340; overflow: hidden; margin-top: 12px; }
+  .bar span {
+    display: block; height: 100%; width: 38%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--indigo), var(--teal));
+    animation: slide 2.1s cubic-bezier(.4,0,.2,1) infinite;
+  }
+  @keyframes slide { 0% { margin-left: -40% } 100% { margin-left: 104% } }
+  .ghost-nav {
+    position: absolute; left: 0; top: 34px; bottom: 0; width: 118px; z-index: 1;
+    background: #0a0f1d; border-right: 1px solid #1a2138; padding: 12px 10px; opacity: 0.45;
+  }
+  .ghost-row { height: 7px; border-radius: 4px; background: #1c2440; margin-bottom: 9px; }
+  .ghost-brand { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; }
+  .ghost-brand em { font-style: normal; font-size: 11px; color: #8b93b8; font-weight: 600; }
+
+  .lockup { display: flex; align-items: center; gap: 9px; }
+  .lockup b { font-size: 15px; letter-spacing: -0.01em; font-weight: 700; }
+  .note { border-left: 2px solid var(--line); padding-left: 12px; color: var(--faint); font-size: 12.5px; }
+  .foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12px; }
+  code { font-family: var(--mono); font-size: 11.5px; background: #131a2e; padding: 1px 5px; border-radius: 4px; color: #b9c2e8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Xerxes — icon &amp; splash directions</h1>
+  <p class="lede">
+    Three marks to react to, each drawn as the same vector at every size an app icon actually has to
+    survive. The point of the ladder is that a mark which looks good at 256px and turns to mush at 16px
+    is not an icon — so each concept is shown with the small-size simplification it would ship with.
+  </p>
+
+  <div class="swatches">
+    <span class="sw"><i style="background:#0b1020"></i>#0b1020 midnight</span>
+    <span class="sw"><i style="background:#6b7cff"></i>#6b7cff indigo</span>
+    <span class="sw"><i style="background:#2dd4bf"></i>#2dd4bf teal</span>
+    <span class="sw"><i style="background:#e9b949"></i>#e9b949 gold (alt)</span>
+  </div>
+
+  <h2>The idea behind the mark</h2>
+  <p class="lede">
+    Two things meet in this name. <strong>Xerxes</strong> points at the Achaemenid Persians — and their
+    signature form is the <em>winged</em> gate and capital: the Gate of All Nations at Persepolis, a
+    doorway built for delegates of many peoples to arrive through. Your product is exactly that: a room
+    many owners bring their agent into. And a wing is already this app's visual language — upstream's
+    loading screen draws a wing in particles. So a winged form is a deliberate lineage rather than a
+    break — and because it is drawn from scratch rather than copied, it is <em>your</em> mark, which is
+    the cleanest way out of the trademark note I raised.
+  </p>
+
+  <h2>A · The Gate</h2>
+  <div class="card">
+    <div class="hero">
+      <div class="squircle" style="width:96px;height:96px;border-radius:22px" id="a-hero"></div>
+      <div>
+        <h3>Winged gateway</h3>
+        <p style="margin:0 0 6px">A doorway with feathers rising out of its shoulders. Carries the meaning — <em>a place where many gather</em> — and keeps the wing lineage. Best as the <strong>splash and About illustration</strong>: it has more idea than a letterform, which is exactly what costs it clarity at 16px.</p>
+        <span class="tag">illustration · 48→1024</span>
+      </div>
+    </div>
+    <div class="ladder" id="a-ladder"></div>
+    <div class="onlight" id="a-light"></div>
+  </div>
+
+  <h2>B · The Emblem</h2>
+  <div class="card">
+    <div class="hero">
+      <div class="squircle" style="width:96px;height:96px;border-radius:22px" id="b-hero"></div>
+      <div>
+        <h3>Achaemenid winged emblem</h3>
+        <p style="margin:0 0 6px">The actual Persian form: a wing pair rising from a disc, with the three-feather tail under it. The centre is a plain ring rather than the Zoroastrian figure — the emblem without the religious iconography. Ceremonial, and best at 64px and up.</p>
+        <span class="tag">ceremonial · 48→1024</span>
+      </div>
+    </div>
+    <div class="ladder" id="b-ladder"></div>
+    <div class="onlight" id="b-light"></div>
+  </div>
+
+  <h2>C · The Monogram</h2>
+  <div class="card">
+    <div class="hero">
+      <div class="squircle" style="width:96px;height:96px;border-radius:22px" id="c-hero"></div>
+      <div>
+        <h3>Feathered X</h3>
+        <p style="margin:0 0 6px">Two crossed feather strokes. The bluntest option — and it survives 16px with its detail intact, which is the only test an app icon really has to pass. My pick for the <strong>app icon, tray and favicon</strong>.</p>
+        <span class="tag">primary · 16→512</span>
+      </div>
+    </div>
+    <div class="ladder" id="c-ladder"></div>
+    <div class="onlight" id="c-light"></div>
+  </div>
+
+  <h2>What I'd actually ship</h2>
+  <div class="card pick">
+    <ul>
+      <li><strong>C (the Monogram) as the app icon and the tray</strong> at every size. I went into this expecting the gate to win and changed my mind once I saw them rendered: the X keeps a clean silhouette at 16px, and the gate does not. An app icon is judged at tray size.</li>
+      <li><strong>A (the Gate) as the illustration</strong> — the splash, the About page, the installer. That is where there is room for the meaning, and where it earns its detail back.</li>
+      <li><strong>B (the Emblem) as the heritage variant</strong> — marketing, the installer header, anywhere the Persian reference is the point. Its tail and four-feather wings need 64px to read, so it never goes near the taskbar.</li>
+      <li>Everything on the midnight ground, indigo→teal gradient. Gold is available as an alternate if you want the Persian reference louder; it fights the app's indigo UI slightly, so I'd keep it for marketing only.</li>
+      <li>If you would rather ship one mark everywhere and accept a soft 16px, A is the defensible choice — but the tray would then want C anyway, and two marks is more to maintain than one.</li>
+    </ul>
+  </div>
+
+  <h2>The splash screen</h2>
+  <p class="lede">
+    Upstream paints a wing with particles and says “Loading the desktop app…”. Xerxes keeps the ritual but
+    changes the subject to rooms, and reuses the room grid the group-chat appearance panel already has, so
+    the splash and the product feel like one thing. The gate light and progress shimmer animate here.
+  </p>
+  <div class="window">
+    <div class="win-chrome">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="win-title">Xerxes</span>
+    </div>
+    <div class="ghost-nav">
+      <div class="ghost-brand" id="ghost-brand"></div>
+      <div class="ghost-row" style="width:70%"></div>
+      <div class="ghost-row" style="width:86%"></div>
+      <div class="ghost-row" style="width:58%"></div>
+    </div>
+    <div class="splash">
+      <div class="splash-stack">
+        <div class="splash-mark" id="splash-mark"></div>
+        <h4>Opening Xerxes…</h4>
+        <div class="sub">Bringing your rooms and the agents in them online. This can take a moment.</div>
+        <div class="bar"><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Sidebar lockup</h2>
+  <div class="card" style="display:flex;gap:34px;align-items:center;flex-wrap:wrap">
+    <div class="lockup" id="lockup-lg"></div>
+    <div class="lockup" id="lockup-sm" style="opacity:.85"></div>
+    <div class="lockup" style="gap:7px">
+      <span style="font-size:11px;color:var(--faint);font-family:var(--mono)">tray 16px</span>
+      <span id="tray"></span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p class="note">
+      These are design mockups for review — nothing here is wired into the app yet. The marks are vectors,
+      so exporting the real set is mechanical: <code>icon.ico</code> (16/24/32/48/64/128/256),
+      <code>icon.icns</code> (16→1024), and the PNG ladder, via the desktop build's existing asset step.
+      Swapping them in replaces upstream's <code>wing-engraved.png</code>, which is their brand artwork.
+    </p>
+    <p class="note">
+      This sheet was revised after looking at the render rather than trusting the code. The first pass
+      rotated the feathers by <code>180&nbsp;±&nbsp;a</code>, which threw them right-and-down: the gate
+      grew fangs and the emblem grew legs. It also picked the gate as the app icon on meaning alone —
+      the size ladder then showed the X surviving 16px and the gate not, so the recommendation changed.
+      Both are recorded here rather than quietly fixed.
+    </p>
+  </div>
+
+</div>
+
+<script>
+const P = { indigo: '#6b7cff', teal: '#2dd4bf', ink: '#eef1ff', bg: '#0b1020', gold: '#e9b949' };
+
+const grad = (id, from, to) =>
+  `<linearGradient id="${id}" x1="0" y1="0.1" x2="0.9" y2="1">
+     <stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/>
+   </linearGradient>`;
+
+// A feather: a tapered bar growing from `pivot` at `angle` degrees, length `len`.
+const feather = (pivot, len, angle, thick, fill) =>
+  `<g transform="translate(${pivot[0]} ${pivot[1]}) rotate(${angle})">
+     <rect x="${-len}" y="${-thick / 2}" width="${len}" height="${thick}" rx="${thick / 2}" fill="${fill}"/>
+   </g>`;
+
+/** A circle as a path, so two can be combined into one evenodd ring with a real hole. */
+const circle = (cx, cy, r) =>
+  `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+
+/**
+ * Wing feathers.
+ *
+ * A feather rect runs from the pivot out to local x = -len, so after rotate(θ) its tip
+ * lands at (-len·cosθ, -len·sinθ). To sweep LEFT and UP the tip needs cosθ > 0 and
+ * sinθ > 0 — i.e. a small POSITIVE angle. `180 - a` flung them right-and-down and
+ * `180 + a` right-and-down too; both read as fangs on the gate and as an insect on the
+ * emblem. Only the left wing is built here; the caller mirrors it for the right.
+ */
+const fan = (pivot, angles, lens, thick, fill) =>
+  angles.map((ang, i) => feather(pivot, lens[i], ang, thick, fill)).join('');
+
+// ── A · the winged gate ──────────────────────────────────────────────────────
+function gate(detail) {
+  const g = `url(#gA)`;
+  // 26-unit wall = ~1.6 device px at 16px; the small tier thickens it to 34 so the
+  // silhouette still has a solid body when there is no room left for the wings.
+  const wall = detail >= 2 ? 26 : 34;
+  const half = 50 - wall;
+  const yTop = 106 - half;
+  const c = 0.5523; // quarter-circle control constant
+  const arch = `<path d="M128 52
+    C 100 52 78 76 78 106 L 78 196 L ${128 - half} 196 L ${128 - half} 106
+    C ${128 - half} ${106 - half * c} ${128 - half * c} ${yTop} 128 ${yTop}
+    C ${128 + half * c} ${yTop} ${128 + half} ${106 - half * c} ${128 + half} 106
+    L ${128 + half} 196 L 178 196 L 178 106
+    C 178 76 156 52 128 52 Z" fill="${g}"/>`;
+  const spec = detail >= 3 ? { a: [4, 22, 40], l: [76, 68, 54], t: 16 }
+    : detail === 2 ? { a: [6, 30], l: [70, 58], t: 22 }
+      : { a: [12], l: [62], t: 30 };
+  const wing = fan([80, 108], spec.a, spec.l, spec.t, g);
+  return `<g>${arch}</g><g>${wing}</g>
+          <g transform="translate(256 0) scale(-1 1)">${wing}</g>`;
+}
+
+// ── B · the emblem ───────────────────────────────────────────────────────────
+/** The Achaemenid winged emblem: a ring (a plain disc, deliberately NOT the
+ *  Zoroastrian figure), a full rising wing pair, and the three-feather tail. */
+function emblem(detail) {
+  const g = `url(#gB)`;
+  const cx = 128;
+  // 96, not 112: with the tail below it, the whole emblem then centres on y≈125 in the 256 box.
+  const cy = 96;
+  const rOut = detail >= 2 ? 30 : 34;
+  const rIn = detail >= 2 ? 15 : 17;
+  const ring = `<path d="${circle(cx, cy, rOut)} ${circle(cx, cy, rIn)}"
+    fill="${g}" fill-rule="evenodd"/>`;
+  const spec = detail >= 3 ? { a: [2, 18, 34, 50], l: [86, 78, 66, 50], t: 14 }
+    : detail === 2 ? { a: [4, 26], l: [78, 64], t: 22 }
+      : { a: [10], l: [70], t: 30 };
+  const wing = fan([cx - rOut + 4, cy], spec.a, spec.l, spec.t, g);
+  // The tail is the first thing to go: three bars cannot survive below 64px.
+  const tail = detail >= 3
+    ? `<path d="${rr(104, cy + rOut - 4, 13, 56, 6.5)} ${rr(121.5, cy + rOut - 4, 13, 70, 6.5)} ${rr(139, cy + rOut - 4, 13, 56, 6.5)}" fill="${g}"/>`
+    : '';
+  return `<g>${ring}</g>${tail}<g>${wing}</g>
+          <g transform="translate(256 0) scale(-1 1)">${wing}</g>`;
+}
+
+// ── C · the monogram ─────────────────────────────────────────────────────────
+/** A rounded-rect as a path, so several can be combined into one evenodd shape. */
+const rr = (x, y, w, h, r) => {
+  const rad = Math.min(r, w / 2, h / 2);
+  return `M${x + rad} ${y}h${w - 2 * rad}a${rad} ${rad} 0 0 1 ${rad} ${rad}`
+    + `v${h - 2 * rad}a${rad} ${rad} 0 0 1 ${-rad} ${rad}`
+    + `h${-(w - 2 * rad)}a${rad} ${rad} 0 0 1 ${-rad} ${-rad}`
+    + `v${-(h - 2 * rad)}a${rad} ${rad} 0 0 1 ${rad} ${-rad}z`;
+};
+
+function monogram(detail) {
+  const g = `url(#gC)`;
+  const t = detail >= 3 ? 34 : 42;
+  const y0 = 128 - t / 2;
+  // Barbs are real holes (evenodd), never background-coloured rectangles: a tray
+  // icon is transparent, so a painted notch would show as a block on a light taskbar.
+  const stroke = (flip) => {
+    let d = rr(30, y0, 196, t, t / 2);
+    if (detail >= 2) {
+      d += ' ' + rr(52, 128, 44, t / 2 + 4, 5);
+      d += ' ' + rr(110, y0 - 4, 44, t / 2 + 4, 5);
+    }
+    return `<g transform="${flip ? 'translate(256 0) scale(-1 1)' : ''} rotate(-42 128 128)">
+      <path d="${d}" fill="${g}" fill-rule="evenodd"/>
+    </g>`;
+  };
+  return stroke(false) + stroke(true);
+}
+
+const BUILDERS = { A: gate, B: emblem, C: monogram };
+
+/** One icon: mark on the app's midnight squircle, radius scaled to the platform. */
+function icon(concept, box, { radius = 0.225, pad = 0.19, detail = 3, bg = true } = {}) {
+  const id = `grad-${concept}-${box}-${detail}-${Math.random().toString(36).slice(2, 7)}`;
+  const inner = box * (1 - pad * 2);
+  const off = (box - inner) / 2;
+  const mark = BUILDERS[concept](detail)
+    .replace(/url\(#g[A-C]\)/g, `url(#${id})`);
+  return `<svg width="${box}" height="${box}" viewBox="0 0 ${box} ${box}" aria-hidden="true">
+    <defs>${grad(id, P.indigo, P.teal)}</defs>
+    ${bg ? `<rect width="${box}" height="${box}" rx="${box * radius}" fill="${P.bg}"/>` : ''}
+    <g transform="translate(${off} ${off}) scale(${inner / 256})">${mark}</g>
+  </svg>`;
+}
+
+/** Monochrome version — how the tray/favicon actually has to work. */
+function mono(concept, box, color) {
+  const id = `m-${concept}-${box}-${Math.random().toString(36).slice(2, 7)}`;
+  const mark = BUILDERS[concept](2).replace(/url\(#g[A-C]\)/g, color);
+  const inner = box * 0.72, off = (box - inner) / 2;
+  return `<svg width="${box}" height="${box}" viewBox="0 0 ${box} ${box}" aria-hidden="true">
+    <defs>${grad(id, color, color)}</defs>
+    <g transform="translate(${off} ${off}) scale(${inner / 256})">${mark}</g>
+  </svg>`;
+}
+
+// The size ladder, each rung using the detail level that rung would ship with.
+const detailFor = (px) => (px <= 24 ? 1 : px <= 48 ? 2 : 3);
+const SIZES = [16, 24, 32, 48, 64, 128];
+
+for (const concept of ['A', 'B', 'C']) {
+  document.getElementById(`${concept.toLowerCase()}-hero`).innerHTML = icon(concept, 96, { detail: 3 });
+  document.getElementById(`${concept.toLowerCase()}-ladder`).innerHTML = SIZES.map(px => `
+    <div class="step">
+      <span class="slot">${icon(concept, px, { detail: detailFor(px), pad: 0.17 })}</span>${px}
+    </div>`).join('');
+  document.getElementById(`${concept.toLowerCase()}-light`).innerHTML =
+    [64, 32, 16].map(px => icon(concept, px, { detail: detailFor(px), pad: 0.17 })).join('') +
+    `<span style="font-size:10.5px;color:#5c6480;font-family:var(--mono)">on light</span>`;
+}
+
+document.getElementById('splash-mark').innerHTML = `
+  <svg width="150" height="150" viewBox="0 0 256 256" aria-hidden="true">
+    <defs>${grad('gSplash', P.indigo, P.teal)}</defs>
+    <g class="gate-light">${BUILDERS.A(3).replace(/url\(#g[A-C]\)/g, 'url(#gSplash)')}</g>
+  </svg>`;
+
+document.getElementById('ghost-brand').innerHTML =
+  icon('C', 18, { detail: 1, pad: 0.15, radius: 0.28 }) + '<em>Xerxes</em>';
+
+document.getElementById('lockup-lg').innerHTML =
+  icon('C', 26, { detail: 2, pad: 0.15, radius: 0.26 }) + '<b>Xerxes</b>';
+document.getElementById('lockup-sm').innerHTML =
+  icon('C', 20, { detail: 1, pad: 0.15, radius: 0.26 }) +
+  '<b style="font-size:12.5px">Xerxes</b>';
+document.getElementById('tray').innerHTML = mono('C', 16, '#c9d0ee') + mono('C', 24, '#c9d0ee');
+</script>
+</body>
+</html>
