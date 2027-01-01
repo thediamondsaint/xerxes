@@ -10,19 +10,18 @@
 | Room messaging | The same Electron test submits a routed `@programmer` turn through a scripted provider and observes its reply in the rendered transcript. | Pass (scripted, non-billable) |
 | Tabs and member/usage views | The smoke test verifies Chat, Agents, Subagents and Usage tabs, member roster, and usage output. | Pass |
 | Subagents | The member makes a real `delegate_task` call to create a held child. The UI sends `groups.subagent.control` steer and stop requests; the gateway returns queued/found receipts. | Pass on isolated gateway |
-| Appearance dialog | Electron interaction verifies the modal fits the viewport, its computed background is opaque, the overlay is not blurred, a dark shared Select menu opens, and choosing Aurora glow updates the transcript. A captured live Electron screenshot was visually inspected. | Pass |
-| Scroll treatment | Group-room roster/transcript and group-creation roster use the portal scrollbar style; the smoke checks the actual scrolling elements. | Pass |
-| Cold interactive startup | Three disposable cold-start observations are mixed: one diagnostic reached `waitForInteractive` after 56.8s; one full manual launch timed out after ~178s with setup visible; the latest full manual room launch failed after ~1.3m when the Electron context closed during `ensureRuntime` (`failedStage: prerequisites`). Setup reported it stopped during “System prerequisites” with “cancelled by user”; the actual cause is not established. | Fails repeatability gate; not release-ready |
+| Appearance dialog | Focused component tests verify the dark modal backdrop is blurred and strengthened, the dialog uses the shared SDK surface, and the room appearance control retains keyboard-focus restoration. The latest attempted isolated Electron smoke did not reach the dialog because cold boot stalled at the install/prerequisites surface. | Component-tested; native appearance remains blocked by startup gate |
+| Dialog scroll treatment | The shared `DialogContent` body now always carries `dt-portal-scrollbar`, including banner dialogs; group-specific transcript/roster lists already use it. | Focused component test passed |
+| Cold interactive startup | Mixed disposable results: an earlier diagnostic reached interactive after 56.8s; one full launch timed out after ~178s; another closed during `ensureRuntime` at prerequisites. The latest core smoke also timed out at 177.3s on the first-run setup/loading overlay; main-process logs did not establish the cause. | Fails repeatability gate; not release-ready |
 | Usage honesty | The scripted response reports no provider cost. The UI displays “Not reported” / “Cost not reported,” not invented zeroes. | Pass |
 | Dark-first startup | The fresh-profile, forced-light-OS probe previously passed in this fork; explicit Light/Auto choices remain supported. | Pass (prior regression probe) |
 
-The current verification runs are recorded precisely:
+The latest verification run for the dialog/scroll changes:
 
-- Hermes-bots Desktop UI lane: **92 files / 933 tests passed**.
-- Hermes-bots `ui-node` lane: **89 files / 780 tests total; 769 passed, 11 failed** in two untouched localization suites (`canonical-group-locales.test.ts` and `group-surface-locales.test.ts`). Those failures concern existing locale wording/coverage; this change did not modify locale files and does not claim that lane is green.
-- Focused pure theme test: **1 file / 4 passed**.
-- Desktop typecheck, oxlint and `git diff --check`: passed; oxlint reports 0 new warnings in the diff and 795 pre-existing warnings outside it.
-- Production renderer/Electron build: passed (17,522 Vite modules; non-blocking dependency/dynamic-import warnings). Isolated core Electron group-chat smoke: **1/1 passed in 41.5s**, including dialog/Select appearance, keyboard focus, room messaging, usage honesty, and exact subagent steer/stop receipts. A separate cold-start diagnostic passed the interactive gate in 56.8s; see the mixed startup result above.
+- Focused Vitest: **3 files / 18 tests passed**.
+- Desktop typecheck and oxlint passed; oxlint reports 0 new warnings in the diff and 795 pre-existing warnings outside it.
+- Isolated Electron core smoke attempted with a disposable user-data directory and loopback scripted gateway, but failed before room interaction: `waitForInteractive` timed out after 177.3s. The page remained on the first-run setup overlay with `Loading the desktop app...`; the harness did not capture a main-process log explaining why. This run does not verify the native dialog appearance or feature route.
+- The earlier **1/1 isolated smoke pass in 41.5s** below is historical evidence, not a pass for the current source state. This latest cold-start failure supersedes it for release readiness.
 
 The Electron smoke uses a disposable Hermes home, disposable user-data directory and isolated loopback gateway. It does not call the user's provider or daily gateway.
 

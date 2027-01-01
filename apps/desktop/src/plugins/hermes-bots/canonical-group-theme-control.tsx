@@ -61,7 +61,7 @@ export function CanonicalGroupThemeControl({ appearance, members, onChange }: {
         Theme
       </Button>
     </DialogTrigger>
-    <DialogContent blurBackdrop={false} bodyClassName="dt-portal-scrollbar gap-4" className="max-w-lg" id={panelId}>
+    <DialogContent bodyClassName="dt-portal-scrollbar gap-4" className="max-w-lg" id={panelId} overlayClassName="bg-black/45">
       <DialogHeader className="pr-8 text-left">
         <DialogTitle>Group appearance</DialogTitle>
         <DialogDescription>Customize this room without changing other chats.</DialogDescription>

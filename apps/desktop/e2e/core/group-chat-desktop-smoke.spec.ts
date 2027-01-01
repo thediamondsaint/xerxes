@@ -120,7 +120,7 @@ test('Desktop group chat creates a room and routes a member turn', async () => {
       }
     })
     expect(appearanceStyle.backgroundAlpha, 'the dialog must use an opaque theme surface').toBe(1)
-    expect(appearanceStyle.overlayBackdropFilter, 'the modal scrim should not blur the room').toBe('none')
+    expect(appearanceStyle.overlayBackdropFilter, 'the modal scrim should soften the room behind the dialog').not.toBe('none')
     expect(appearanceStyle.left).toBeGreaterThanOrEqual(0)
     expect(appearanceStyle.top).toBeGreaterThanOrEqual(0)
     expect(appearanceStyle.right).toBeLessThanOrEqual(appearanceStyle.width)

@@ -41,6 +41,18 @@ it.each([
   }
 })
 
+it('uses the themed scrollbar for its default scrolling body', () => {
+  render(
+    <Dialog open>
+      <DialogContent>
+        <DialogTitle>Scrollable dialog</DialogTitle>
+      </DialogContent>
+    </Dialog>
+  )
+
+  expect(screen.getByRole('dialog').querySelector('.dt-portal-scrollbar')).not.toBeNull()
+})
+
 it('respects a dialog caller that owns close focus', async () => {
   render(<PageDialog preventReturn />)
   const opener = screen.getByRole('button', { name: 'Edit settings' })
