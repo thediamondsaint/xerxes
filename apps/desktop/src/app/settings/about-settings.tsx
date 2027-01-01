@@ -42,6 +42,25 @@ interface AboutSettingsProps {
   subpage?: string
 }
 
+/**
+ * The derivative-work credit, shown on About.
+ *
+ * Kept as a verbatim, untranslated notice on purpose: it names the upstream copyright holder and
+ * the licence the software is used under, so it must read the same in every locale rather than
+ * being paraphrased by a translation. The full notice lives in the repository root's NOTICE.
+ */
+const ABOUT_ATTRIBUTION =
+  'Xerxes is a group-chat edition of Hermes Agent by Nous Research, used under the MIT License. ' +
+  'Unofficial and independent — not affiliated with or endorsed by Nous Research.'
+
+function AboutAttribution({ className }: { className?: string }): ReactElement {
+  return (
+    <p className={className} data-slot="about-attribution">
+      {ABOUT_ATTRIBUTION}
+    </p>
+  )
+}
+
 export function AboutSettings({ subpage }: AboutSettingsProps = {}): ReactElement {
   // The redesign is one page (856:6778): uninstall follows the version card instead of its own subpage.
   const redesign = usePortalShell()
@@ -102,6 +121,7 @@ function AppUpdatesSettings({ includeUninstall }: AppUpdatesSettingsProps): Reac
   return (
     <SettingsContent>
       <VersionHero version={version} />
+      <AboutAttribution className="mx-auto mt-3 w-full max-w-2xl text-center text-xs leading-relaxed text-muted-foreground" />
       <div className="mx-auto mt-4 w-full max-w-2xl">
         {!cloudOwned.client && (
           <>
@@ -160,6 +180,7 @@ function RedesignAbout({ clientOwned, includeUninstall, remote, showBackend, ver
   return (
     <SettingsContent>
       <SettingsPageDescription>{pages.intro.about}</SettingsPageDescription>
+      <AboutAttribution className="text-xs leading-relaxed text-muted-foreground" />
       <SettingsOverview>
         <VersionBundleNotice version={version} />
         <MachineVersionList

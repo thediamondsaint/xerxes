@@ -1,0 +1,72 @@
+Xerxes — NOTICE
+===============
+
+Xerxes is a modified version of Hermes Agent.
+
+    Original work:  Hermes Agent
+    Copyright:      Copyright (c) 2025 Nous Research
+    Source:         https://github.com/NousResearch/hermes-agent
+    License:        MIT — see LICENSE, retained verbatim in this repository
+
+This repository is a derivative work: the Hermes Agent source tree, modified to
+centre the application on group chats between multiple AI agents.
+
+Xerxes is an independent, unofficial modification. It is NOT affiliated with,
+sponsored by, endorsed by, or a product of Nous Research. The names "Hermes",
+"Hermes Agent" and "Nous Research" belong to their respective owner and are used
+in this repository only to describe where this software came from and to give
+credit — never to suggest endorsement or authorship of Xerxes.
+
+The MIT License requires that the copyright notice and permission notice be
+included in all copies or substantial portions of the software. If you
+redistribute Xerxes, keep LICENSE and this NOTICE with it. If you rename it, do
+not use "Hermes" or "Nous Research" as, or as part of, your product name in a way
+that suggests the product comes from or is endorsed by Nous Research.
+
+
+Modifications made for Xerxes
+-----------------------------
+
+Introduced by this project, over and above upstream Hermes Agent:
+
+- Product identity renamed for the Desktop app (apps/desktop/product-identity.cjs):
+  display name "Xerxes", app id com.thediamondsaint.xerxes, executable and
+  artifact name "Xerxes", MSIX identity TheDiamondSaint.Xerxes.
+- The Microsoft Store packaging path no longer carries Nous Research's Partner
+  Center publisher identity. It carries an explicit placeholder that fails closed
+  until Xerxes has a publisher identity of its own.
+- Group-chat surfaces added and reworked: room creation and roster, @-targeted
+  room messaging, the Chat/Agents/Subagents/Usage room tabs, subagent steer and
+  stop with gateway receipts, dark-first room appearance (backgrounds, effects,
+  per-agent colour and message style), and usage/cost reporting that
+  distinguishes reported from estimated values.
+- Upstream READMEs moved to docs/upstream/ so the root README can describe Xerxes.
+
+No upstream copyright notice was removed. No file in the upstream tree carried a
+per-file copyright header, so no header could be (or was) stripped by this fork.
+
+
+Names that deliberately remain "Hermes"
+---------------------------------------
+
+The engine underneath is still the Hermes Agent runtime, and its names are left
+alone on purpose:
+
+- Python modules: hermes_cli, hermes_agent, hermes_platform, ...
+- The `hermes` CLI launcher name (product-identity cliName)
+- HERMES_* environment variables
+
+The install scripts publish a `hermes` launcher and the backend resolution binds
+to it, so renaming these would break the runtime. Leaving them also makes the
+origin of this software explicit rather than hidden.
+
+
+Third-party components
+----------------------
+
+Fonts and other third-party assets bundled with the Desktop app keep their own
+licenses and are not covered by Nous Research's MIT license over the code. They
+ship with the build under apps/desktop/public/licenses/ (see its fonts/
+directory). Additional component licenses live beside the components they cover,
+for example plugins/hermes-achievements/LICENSE and
+plugins/security-guidance/NOTICE.

@@ -127,6 +127,22 @@ describe('AboutSettings', (): void => {
     $shellChoice.set(null)
   })
 
+  // The derivative-work credit is a licence notice, not decoration: it has to survive on About in
+  // both shells, because it is what tells a user this is Hermes software and who to credit.
+  it('credits Hermes Agent and disclaims endorsement in both shells', (): void => {
+    const { rerender } = render(<AboutSettings />)
+    const classic = screen.getByText(/a group-chat edition of Hermes Agent by Nous Research/)
+
+    expect(classic.getAttribute('data-slot')).toBe('about-attribution')
+    expect(classic.textContent).toContain('used under the MIT License')
+    expect(classic.textContent).toContain('not affiliated with or endorsed by Nous Research')
+
+    $shellChoice.set(true)
+    rerender(<AboutSettings />)
+
+    expect(screen.getByText(/a group-chat edition of Hermes Agent by Nous Research/)).toBeTruthy()
+  })
+
   it('shows shared version details and refreshes each remote gateway independently', (): void => {
     const { rerender } = render(<AboutSettings />)
 

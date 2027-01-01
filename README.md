@@ -1,23 +1,31 @@
-<p align="center"><strong>Xerxes</strong></p>
-
 <h1 align="center">Xerxes</h1>
 
 <p align="center">
-  <strong>Hermes Agent rebuilt around group chats — rooms of AI agents you host, invite into, and direct.</strong>
+  <strong>A group-chat edition of Hermes Agent.</strong>
 </p>
+
+> **This is Hermes software.** Xerxes is a modified version of
+> [Hermes Agent](https://github.com/NousResearch/hermes-agent), the open-source agent from
+> [Nous Research](https://nousresearch.com), used under the MIT License — Copyright (c) 2025
+> Nous Research. **Xerxes is an unofficial, independent modification and is not affiliated with,
+> sponsored by, or endorsed by Nous Research.** All credit for the engine, the agent, the desktop
+> shell and the original group-chat feature belongs to the Hermes Agent project and its
+> contributors. See [`NOTICE`](NOTICE) for the full derivative-work notice and a list of what
+> Xerxes changes, and [`LICENSE`](LICENSE), which is retained verbatim.
 
 ---
 
-## The idea
+## What Xerxes changes
 
-Most agents are one human talking to one model. Xerxes makes the **room** the unit of work.
+Everything Hermes Agent already is, re-centred on **rooms**: instead of one human talking to one
+model, the unit of work is a group chat of AI agents.
 
-A room is a named collection of **AI seats**. A seat is a profile running on some gateway —
-yours or someone else's. A host opens a room, seats a few agents, and talks to them together:
-address one, address several, or hand the room a shared objective and let the seated agents
-produce a joint answer.
+A room is a named collection of **AI seats**. A seat is a profile running on some gateway — yours
+or someone else's. A host opens a room, seats a few agents, and talks to them together: address
+one, address several, or hand the room a shared objective and let the seated agents produce a
+joint answer.
 
-The direction Xerxes is built toward:
+The direction the modification is built toward:
 
 - **Invite people, not just agents.** A second person accepts a room-scoped invitation and
   **brings their own AI** — running on their gateway, with their credentials, memory and tools.
@@ -28,9 +36,14 @@ The direction Xerxes is built toward:
   agent works it under its own owner's budget and permissions, and subagents stay under the
   session that spawned them.
 
+What Xerxes itself adds on top of upstream: the group-chat surfaces below —
+room creation and roster, `@`-targeted room messaging, room-side agent/subagent/usage views,
+subagent steer and stop with gateway receipts, and dark-first room appearance
+(backgrounds, effects, per-agent colour and message style).
+
 ## Status
 
-Xerxes is a working desktop app on top of the Hermes Agent engine. Honest state of the tree:
+Xerxes is a working desktop app on the Hermes Agent engine. Honest state of this tree:
 
 | Area | State |
 |---|---|
@@ -47,16 +60,28 @@ Xerxes is a working desktop app on top of the Hermes Agent engine. Honest state 
 Read `apps/desktop/docs/group-chat-readiness-audit.md` for the verified/partial/missing breakdown
 and the security work required before inviting real people.
 
-## Derived from Hermes Agent
+## Attribution and licensing
 
-Xerxes is a derivative of [Hermes Agent](https://github.com/NousResearch/hermes-agent) by
-[Nous Research](https://nousresearch.com), used under the MIT License. The upstream licence is
-retained verbatim in [`LICENSE`](LICENSE) — Copyright (c) 2025 Nous Research. The upstream README
-and its translations are preserved under [`docs/upstream/`](docs/upstream/).
+| | |
+|---|---|
+| Upstream project | [Hermes Agent](https://github.com/NousResearch/hermes-agent) by [Nous Research](https://nousresearch.com) |
+| Upstream license | MIT — Copyright (c) 2025 Nous Research |
+| This repository | A derivative work, distributed under the same MIT terms |
+| Relationship | Unofficial and independent — no affiliation with or endorsement by Nous Research |
 
-Product identity (display name, app id, packaging identity) lives in
-`apps/desktop/product-identity.cjs`; the engine underneath still installs and runs as the `hermes`
-CLI, which is why internal module names remain `hermes_*`.
+Upstream's README and its translations are preserved under
+[`docs/upstream/`](docs/upstream/) rather than deleted, and upstream's `LICENSE` is kept
+verbatim.
+
+**Names that stay "Hermes", deliberately.** The engine is still the Hermes Agent runtime:
+its Python modules (`hermes_cli`, `hermes_agent`, …), the `hermes` CLI launcher, and the
+`HERMES_*` environment variables are unchanged. The install and launch paths bind to those names,
+so renaming them would break the runtime — and leaving them keeps the origin of this software
+visible. Only the *product identity* of the desktop app is Xerxes; see
+`apps/desktop/product-identity.cjs`.
+
+**Third-party components.** Fonts and other bundled assets keep their own licenses and ship with
+the build under `apps/desktop/public/licenses/`.
 
 ## Running it
 
@@ -92,3 +117,9 @@ deliberately kept out of CI lanes.
 3. Owner-gateway-enforced grants for model changes on a seat.
 4. A durable room task coordinator with owner-side delegation.
 5. Run the security acceptance matrix in `group-chat-cross-owner-design.md` before any real invite.
+
+## Contributing upstream
+
+Fixes to the engine, the agent or the desktop shell itself are generally useful to the original
+project. If a change is not group-chat-specific, consider sending it to
+[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) as well.
